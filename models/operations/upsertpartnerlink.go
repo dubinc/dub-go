@@ -372,7 +372,7 @@ func (u *UpsertPartnerLinkLinkProps) GetTestCompletedAt() *string {
 }
 
 type UpsertPartnerLinkRequestBody struct {
-	// The ID of the partner to create a link for. Will take precedence over `tenantId` if provided.
+	// The ID of the partner. Will take precedence over `tenantId` if provided.
 	PartnerID *string `json:"partnerId,omitempty"`
 	// The ID of the partner in your system. If both `partnerId` and `tenantId` are not provided, an error will be thrown.
 	TenantID *string `json:"tenantId,omitempty"`
