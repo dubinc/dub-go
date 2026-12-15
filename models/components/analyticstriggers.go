@@ -8,7 +8,7 @@ import (
 	"github.com/dubinc/dub-go/internal/utils"
 )
 
-// Trigger - The type of trigger method: link click or QR scan
+// Trigger - The type of trigger method: link click, QR scan, page view, deep link or direct attribution
 type Trigger string
 
 const (
@@ -16,10 +16,22 @@ const (
 	TriggerLink     Trigger = "link"
 	TriggerPageview Trigger = "pageview"
 	TriggerDeeplink Trigger = "deeplink"
+	TriggerDirect   Trigger = "direct"
 )
 
 func (e Trigger) ToPointer() *Trigger {
 	return &e
+}
+
+// TriggerValues returns every known Trigger value in schema order.
+func TriggerValues() []Trigger {
+	return []Trigger{
+		TriggerQr,
+		TriggerLink,
+		TriggerPageview,
+		TriggerDeeplink,
+		TriggerDirect,
+	}
 }
 func (e *Trigger) UnmarshalJSON(data []byte) error {
 	var v string
@@ -34,6 +46,8 @@ func (e *Trigger) UnmarshalJSON(data []byte) error {
 	case "pageview":
 		fallthrough
 	case "deeplink":
+		fallthrough
+	case "direct":
 		*e = Trigger(v)
 		return nil
 	default:
@@ -42,7 +56,7 @@ func (e *Trigger) UnmarshalJSON(data []byte) error {
 }
 
 type AnalyticsTriggers struct {
-	// The type of trigger method: link click or QR scan
+	// The type of trigger method: link click, QR scan, page view, deep link or direct attribution
 	Trigger Trigger `json:"trigger"`
 	// The number of clicks from this trigger method
 	Clicks *float64 `default:"0" json:"clicks"`

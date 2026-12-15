@@ -28,6 +28,21 @@ const (
 func (e RetrievePartnerAnalyticsQueryParamInterval) ToPointer() *RetrievePartnerAnalyticsQueryParamInterval {
 	return &e
 }
+
+// RetrievePartnerAnalyticsQueryParamIntervalValues returns every known RetrievePartnerAnalyticsQueryParamInterval value in schema order.
+func RetrievePartnerAnalyticsQueryParamIntervalValues() []RetrievePartnerAnalyticsQueryParamInterval {
+	return []RetrievePartnerAnalyticsQueryParamInterval{
+		RetrievePartnerAnalyticsQueryParamIntervalTwentyFourh,
+		RetrievePartnerAnalyticsQueryParamIntervalSevend,
+		RetrievePartnerAnalyticsQueryParamIntervalThirtyd,
+		RetrievePartnerAnalyticsQueryParamIntervalNinetyd,
+		RetrievePartnerAnalyticsQueryParamIntervalOney,
+		RetrievePartnerAnalyticsQueryParamIntervalMtd,
+		RetrievePartnerAnalyticsQueryParamIntervalQtd,
+		RetrievePartnerAnalyticsQueryParamIntervalYtd,
+		RetrievePartnerAnalyticsQueryParamIntervalAll,
+	}
+}
 func (e *RetrievePartnerAnalyticsQueryParamInterval) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -70,6 +85,15 @@ const (
 func (e RetrievePartnerAnalyticsQueryParamGroupBy) ToPointer() *RetrievePartnerAnalyticsQueryParamGroupBy {
 	return &e
 }
+
+// RetrievePartnerAnalyticsQueryParamGroupByValues returns every known RetrievePartnerAnalyticsQueryParamGroupBy value in schema order.
+func RetrievePartnerAnalyticsQueryParamGroupByValues() []RetrievePartnerAnalyticsQueryParamGroupBy {
+	return []RetrievePartnerAnalyticsQueryParamGroupBy{
+		RetrievePartnerAnalyticsQueryParamGroupByTopLinks,
+		RetrievePartnerAnalyticsQueryParamGroupByTimeseries,
+		RetrievePartnerAnalyticsQueryParamGroupByCount,
+	}
+}
 func (e *RetrievePartnerAnalyticsQueryParamGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -89,7 +113,7 @@ func (e *RetrievePartnerAnalyticsQueryParamGroupBy) UnmarshalJSON(data []byte) e
 }
 
 type RetrievePartnerAnalyticsRequest struct {
-	// The ID of the partner to create a link for. Will take precedence over `tenantId` if provided.
+	// The ID of the partner. Will take precedence over `tenantId` if provided.
 	PartnerID *string `queryParam:"style=form,explode=true,name=partnerId"`
 	// The ID of the partner in your system. If both `partnerId` and `tenantId` are not provided, an error will be thrown.
 	TenantID *string `queryParam:"style=form,explode=true,name=tenantId"`
