@@ -1,6 +1,6 @@
 # Trigger
 
-The type of trigger method: link click or QR scan
+The type of trigger method: link click, QR scan, page view, deep link or direct attribution
 
 ## Example Usage
 
@@ -21,3 +21,4 @@ value := components.TriggerQr
 | `TriggerLink`     | link              |
 | `TriggerPageview` | pageview          |
 | `TriggerDeeplink` | deeplink          |
+| `TriggerDirect`   | direct            |
