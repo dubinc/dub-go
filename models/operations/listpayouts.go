@@ -336,6 +336,7 @@ const (
 	MethodStablecoin Method = "stablecoin"
 	MethodPaypal     Method = "paypal"
 	MethodTremendous Method = "tremendous"
+	MethodWire       Method = "wire"
 )
 
 func (e Method) ToPointer() *Method {
@@ -349,6 +350,7 @@ func MethodValues() []Method {
 		MethodStablecoin,
 		MethodPaypal,
 		MethodTremendous,
+		MethodWire,
 	}
 }
 func (e *Method) UnmarshalJSON(data []byte) error {
@@ -364,6 +366,8 @@ func (e *Method) UnmarshalJSON(data []byte) error {
 	case "paypal":
 		fallthrough
 	case "tremendous":
+		fallthrough
+	case "wire":
 		*e = Method(v)
 		return nil
 	default:
@@ -379,6 +383,7 @@ const (
 	ListPayoutsDefaultPayoutMethodStablecoin ListPayoutsDefaultPayoutMethod = "stablecoin"
 	ListPayoutsDefaultPayoutMethodPaypal     ListPayoutsDefaultPayoutMethod = "paypal"
 	ListPayoutsDefaultPayoutMethodTremendous ListPayoutsDefaultPayoutMethod = "tremendous"
+	ListPayoutsDefaultPayoutMethodWire       ListPayoutsDefaultPayoutMethod = "wire"
 )
 
 func (e ListPayoutsDefaultPayoutMethod) ToPointer() *ListPayoutsDefaultPayoutMethod {
@@ -392,6 +397,7 @@ func ListPayoutsDefaultPayoutMethodValues() []ListPayoutsDefaultPayoutMethod {
 		ListPayoutsDefaultPayoutMethodStablecoin,
 		ListPayoutsDefaultPayoutMethodPaypal,
 		ListPayoutsDefaultPayoutMethodTremendous,
+		ListPayoutsDefaultPayoutMethodWire,
 	}
 }
 func (e *ListPayoutsDefaultPayoutMethod) UnmarshalJSON(data []byte) error {
@@ -407,6 +413,8 @@ func (e *ListPayoutsDefaultPayoutMethod) UnmarshalJSON(data []byte) error {
 	case "paypal":
 		fallthrough
 	case "tremendous":
+		fallthrough
+	case "wire":
 		*e = ListPayoutsDefaultPayoutMethod(v)
 		return nil
 	default:

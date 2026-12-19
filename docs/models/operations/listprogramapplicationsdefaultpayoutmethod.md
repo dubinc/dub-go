@@ -21,3 +21,4 @@ value := operations.ListProgramApplicationsDefaultPayoutMethodConnect
 | `ListProgramApplicationsDefaultPayoutMethodStablecoin` | stablecoin                                             |
 | `ListProgramApplicationsDefaultPayoutMethodPaypal`     | paypal                                                 |
 | `ListProgramApplicationsDefaultPayoutMethodTremendous` | tremendous                                             |
+| `ListProgramApplicationsDefaultPayoutMethodWire`       | wire                                                   |

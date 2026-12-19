@@ -19,3 +19,4 @@ value := operations.MethodConnect
 | `MethodStablecoin` | stablecoin         |
 | `MethodPaypal`     | paypal             |
 | `MethodTremendous` | tremendous         |
+| `MethodWire`       | wire               |

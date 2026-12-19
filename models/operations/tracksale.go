@@ -193,6 +193,26 @@ func (t *TrackSaleRequestBody) GetCustomerAvatar() *string {
 	return t.CustomerAvatar
 }
 
+type TrackSaleRequest struct {
+	// A unique key for this sale, up to 128 characters. A repeated key in the same workspace returns the first sale and records no new sale. Ignored when `invoiceId` is set, because the invoice ID is then the idempotency key. Keys do not expire.
+	IdempotencyKey *string               `header:"style=simple,explode=false,name=Idempotency-Key"`
+	RequestBody    *TrackSaleRequestBody `request:"mediaType=application/json"`
+}
+
+func (t *TrackSaleRequest) GetIdempotencyKey() *string {
+	if t == nil {
+		return nil
+	}
+	return t.IdempotencyKey
+}
+
+func (t *TrackSaleRequest) GetRequestBody() *TrackSaleRequestBody {
+	if t == nil {
+		return nil
+	}
+	return t.RequestBody
+}
+
 type TrackSaleCustomer struct {
 	ID         string  `json:"id"`
 	Name       *string `json:"name"`

@@ -1579,3 +1579,13 @@ Based on:
 - [go v0.25.0] .
 ### Releases
 - [Go v0.25.0] https://github.com/dubinc/dub-go/releases/tag/v0.25.0 - .
+
+## 2026-12-19 03:37:11
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.7 (2.973.8) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v0.25.1] .
+### Releases
+- [Go v0.25.1] https://github.com/dubinc/dub-go/releases/tag/v0.25.1 - .

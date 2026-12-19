@@ -427,7 +427,7 @@ func (s *Track) Lead(ctx context.Context, request *operations.TrackLeadRequestBo
 
 // Sale - Track a sale
 // Track a sale for a short link.
-func (s *Track) Sale(ctx context.Context, request *operations.TrackSaleRequestBody, opts ...operations.Option) (*operations.TrackSaleResponseBody, error) {
+func (s *Track) Sale(ctx context.Context, request operations.TrackSaleRequest, opts ...operations.Option) (*operations.TrackSaleResponseBody, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -460,7 +460,7 @@ func (s *Track) Sale(ctx context.Context, request *operations.TrackSaleRequestBo
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
-	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, true, "Request", "json", `request:"mediaType=application/json"`)
+	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, true, "RequestBody", "json", `request:"mediaType=application/json"`)
 	if err != nil {
 		return nil, err
 	}
@@ -485,6 +485,8 @@ func (s *Track) Sale(ctx context.Context, request *operations.TrackSaleRequestBo
 	if reqContentType != "" {
 		req.Header.Set("Content-Type", reqContentType)
 	}
+
+	utils.PopulateHeaders(ctx, req, request, nil)
 
 	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security); err != nil {
 		return nil, err

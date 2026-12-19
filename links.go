@@ -32,7 +32,7 @@ func newLinks(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hooks.Hook
 	}
 }
 
-// List all links
+// List links
 // Retrieve a paginated list of links for the authenticated workspace.
 func (s *Links) List(ctx context.Context, request operations.GetLinksRequest, opts ...operations.Option) (*operations.GetLinksResponse, error) {
 	o := operations.Options{}
@@ -867,7 +867,7 @@ func (s *Links) Create(ctx context.Context, request *operations.CreateLinkReques
 
 }
 
-// Count - Retrieve links count
+// Count links
 // Retrieve the number of links for the authenticated workspace.
 func (s *Links) Count(ctx context.Context, request operations.GetLinksCountRequest, opts ...operations.Option) (*float64, error) {
 	o := operations.Options{}

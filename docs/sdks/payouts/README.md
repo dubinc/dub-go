@@ -4,7 +4,7 @@
 
 ### Available Operations
 
-* [List](#list) - List all payouts
+* [List](#list) - List payouts
 
 ## List
 

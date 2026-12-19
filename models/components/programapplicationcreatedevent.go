@@ -156,6 +156,7 @@ const (
 	ProgramApplicationCreatedEventDefaultPayoutMethodStablecoin ProgramApplicationCreatedEventDefaultPayoutMethod = "stablecoin"
 	ProgramApplicationCreatedEventDefaultPayoutMethodPaypal     ProgramApplicationCreatedEventDefaultPayoutMethod = "paypal"
 	ProgramApplicationCreatedEventDefaultPayoutMethodTremendous ProgramApplicationCreatedEventDefaultPayoutMethod = "tremendous"
+	ProgramApplicationCreatedEventDefaultPayoutMethodWire       ProgramApplicationCreatedEventDefaultPayoutMethod = "wire"
 )
 
 func (e ProgramApplicationCreatedEventDefaultPayoutMethod) ToPointer() *ProgramApplicationCreatedEventDefaultPayoutMethod {
@@ -169,6 +170,7 @@ func ProgramApplicationCreatedEventDefaultPayoutMethodValues() []ProgramApplicat
 		ProgramApplicationCreatedEventDefaultPayoutMethodStablecoin,
 		ProgramApplicationCreatedEventDefaultPayoutMethodPaypal,
 		ProgramApplicationCreatedEventDefaultPayoutMethodTremendous,
+		ProgramApplicationCreatedEventDefaultPayoutMethodWire,
 	}
 }
 func (e *ProgramApplicationCreatedEventDefaultPayoutMethod) UnmarshalJSON(data []byte) error {
@@ -184,6 +186,8 @@ func (e *ProgramApplicationCreatedEventDefaultPayoutMethod) UnmarshalJSON(data [
 	case "paypal":
 		fallthrough
 	case "tremendous":
+		fallthrough
+	case "wire":
 		*e = ProgramApplicationCreatedEventDefaultPayoutMethod(v)
 		return nil
 	default:

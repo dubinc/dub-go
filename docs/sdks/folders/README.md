@@ -4,7 +4,7 @@
 
 ### Available Operations
 
-* [List](#list) - List all folders
+* [List](#list) - List folders
 * [Create](#create) - Create a folder
 * [Delete](#delete) - Delete a folder
 * [Update](#update) - Update a folder

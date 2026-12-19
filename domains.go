@@ -32,7 +32,7 @@ func newDomains(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 	}
 }
 
-// List all domains
+// List domains
 // Retrieve a paginated list of domains for the authenticated workspace.
 func (s *Domains) List(ctx context.Context, request operations.ListDomainsRequest, opts ...operations.Option) (*operations.ListDomainsResponse, error) {
 	o := operations.Options{}
