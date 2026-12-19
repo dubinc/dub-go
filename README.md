@@ -148,24 +148,24 @@ func main() {
 
 ### [Analytics](docs/sdks/analytics/README.md)
 
-* [Retrieve](docs/sdks/analytics/README.md#retrieve) - Retrieve analytics for a link, a domain, or the authenticated workspace.
+* [Retrieve](docs/sdks/analytics/README.md#retrieve) - Retrieve analytics
 
 ### [Bounties](docs/sdks/bounties/README.md)
 
-* [ListSubmissions](docs/sdks/bounties/README.md#listsubmissions) - List bounty submissions
+* [ListSubmissions](docs/sdks/bounties/README.md#listsubmissions) - List submissions for a bounty
 * [ApproveSubmission](docs/sdks/bounties/README.md#approvesubmission) - Approve a bounty submission
 * [RejectSubmission](docs/sdks/bounties/README.md#rejectsubmission) - Reject a bounty submission
 
 ### [Commissions](docs/sdks/commissions/README.md)
 
-* [List](docs/sdks/commissions/README.md#list) - List all commissions
-* [Create](docs/sdks/commissions/README.md#create) - Create commission
+* [List](docs/sdks/commissions/README.md#list) - List commissions
+* [Create](docs/sdks/commissions/README.md#create) - Create a commission
 * [Update](docs/sdks/commissions/README.md#update) - Update a commission
 * [UpdateMany](docs/sdks/commissions/README.md#updatemany) - Bulk update commissions
 
 ### [Customers](docs/sdks/customers/README.md)
 
-* [List](docs/sdks/customers/README.md#list) - List all customers
+* [List](docs/sdks/customers/README.md#list) - List customers
 * [Get](docs/sdks/customers/README.md#get) - Retrieve a customer
 * [Delete](docs/sdks/customers/README.md#delete) - Delete a customer
 * [Update](docs/sdks/customers/README.md#update) - Update a customer
@@ -178,7 +178,7 @@ func main() {
 
 ### [Domains](docs/sdks/domains/README.md)
 
-* [List](docs/sdks/domains/README.md#list) - List all domains
+* [List](docs/sdks/domains/README.md#list) - List domains
 * [Create](docs/sdks/domains/README.md#create) - Create a domain
 * [Delete](docs/sdks/domains/README.md#delete) - Delete a domain
 * [Update](docs/sdks/domains/README.md#update) - Update a domain
@@ -191,20 +191,20 @@ func main() {
 
 ### [Events](docs/sdks/events/README.md)
 
-* [List](docs/sdks/events/README.md#list) - List all events
+* [List](docs/sdks/events/README.md#list) - List events
 
 ### [Folders](docs/sdks/folders/README.md)
 
-* [List](docs/sdks/folders/README.md#list) - List all folders
+* [List](docs/sdks/folders/README.md#list) - List folders
 * [Create](docs/sdks/folders/README.md#create) - Create a folder
 * [Delete](docs/sdks/folders/README.md#delete) - Delete a folder
 * [Update](docs/sdks/folders/README.md#update) - Update a folder
 
 ### [Links](docs/sdks/links/README.md)
 
-* [List](docs/sdks/links/README.md#list) - List all links
+* [List](docs/sdks/links/README.md#list) - List links
 * [Create](docs/sdks/links/README.md#create) - Create a link
-* [Count](docs/sdks/links/README.md#count) - Retrieve links count
+* [Count](docs/sdks/links/README.md#count) - Count links
 * [Get](docs/sdks/links/README.md#get) - Retrieve a link
 * [Delete](docs/sdks/links/README.md#delete) - Delete a link
 * [Update](docs/sdks/links/README.md#update) - Update a link
@@ -215,17 +215,17 @@ func main() {
 
 ### [Messages](docs/sdks/messages/README.md)
 
-* [List](docs/sdks/messages/README.md#list) - List all messages
+* [List](docs/sdks/messages/README.md#list) - List messages
 * [Create](docs/sdks/messages/README.md#create) - Send a message to a partner
 
 ### [Partners](docs/sdks/partners/README.md)
 
-* [List](docs/sdks/partners/README.md#list) - List all partners
+* [List](docs/sdks/partners/README.md#list) - List partners
 * [Create](docs/sdks/partners/README.md#create) - Create or update a partner
-* [RetrieveLinks](docs/sdks/partners/README.md#retrievelinks) - Retrieve a partner's links.
+* [RetrieveLinks](docs/sdks/partners/README.md#retrievelinks) - List links for a partner
 * [CreateLink](docs/sdks/partners/README.md#createlink) - Create a link for a partner
 * [UpsertLink](docs/sdks/partners/README.md#upsertlink) - Upsert a link for a partner
-* [ListNetwork](docs/sdks/partners/README.md#listnetwork) - List all partners in the network
+* [ListNetwork](docs/sdks/partners/README.md#listnetwork) - List partners in the network
 * [Analytics](docs/sdks/partners/README.md#analytics) - Retrieve analytics for a partner
 * [Ban](docs/sdks/partners/README.md#ban) - Ban a partner
 * [Unban](docs/sdks/partners/README.md#unban) - Unban a partner
@@ -236,13 +236,13 @@ func main() {
 
 ### [Payouts](docs/sdks/payouts/README.md)
 
-* [List](docs/sdks/payouts/README.md#list) - List all payouts
+* [List](docs/sdks/payouts/README.md#list) - List payouts
 
 ### [ProgramApplications](docs/sdks/programapplications/README.md)
 
-* [List](docs/sdks/programapplications/README.md#list) - List all program applications
-* [Approve](docs/sdks/programapplications/README.md#approve) - Approve a partner application
-* [Reject](docs/sdks/programapplications/README.md#reject) - Reject a partner application
+* [List](docs/sdks/programapplications/README.md#list) - List program applications
+* [Approve](docs/sdks/programapplications/README.md#approve) - Approve a program application
+* [Reject](docs/sdks/programapplications/README.md#reject) - Reject a program application
 
 ### [QRCodes](docs/sdks/qrcodes/README.md)
 
@@ -250,7 +250,7 @@ func main() {
 
 ### [Tags](docs/sdks/tags/README.md)
 
-* [List](docs/sdks/tags/README.md#list) - List all tags
+* [List](docs/sdks/tags/README.md#list) - List tags
 * [Create](docs/sdks/tags/README.md#create) - Create a tag
 * [Delete](docs/sdks/tags/README.md#delete) - Delete a tag
 * [Update](docs/sdks/tags/README.md#update) - Update a tag

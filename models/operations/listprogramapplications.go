@@ -277,6 +277,7 @@ const (
 	ListProgramApplicationsDefaultPayoutMethodStablecoin ListProgramApplicationsDefaultPayoutMethod = "stablecoin"
 	ListProgramApplicationsDefaultPayoutMethodPaypal     ListProgramApplicationsDefaultPayoutMethod = "paypal"
 	ListProgramApplicationsDefaultPayoutMethodTremendous ListProgramApplicationsDefaultPayoutMethod = "tremendous"
+	ListProgramApplicationsDefaultPayoutMethodWire       ListProgramApplicationsDefaultPayoutMethod = "wire"
 )
 
 func (e ListProgramApplicationsDefaultPayoutMethod) ToPointer() *ListProgramApplicationsDefaultPayoutMethod {
@@ -290,6 +291,7 @@ func ListProgramApplicationsDefaultPayoutMethodValues() []ListProgramApplication
 		ListProgramApplicationsDefaultPayoutMethodStablecoin,
 		ListProgramApplicationsDefaultPayoutMethodPaypal,
 		ListProgramApplicationsDefaultPayoutMethodTremendous,
+		ListProgramApplicationsDefaultPayoutMethodWire,
 	}
 }
 func (e *ListProgramApplicationsDefaultPayoutMethod) UnmarshalJSON(data []byte) error {
@@ -305,6 +307,8 @@ func (e *ListProgramApplicationsDefaultPayoutMethod) UnmarshalJSON(data []byte) 
 	case "paypal":
 		fallthrough
 	case "tremendous":
+		fallthrough
+	case "wire":
 		*e = ListProgramApplicationsDefaultPayoutMethod(v)
 		return nil
 	default:

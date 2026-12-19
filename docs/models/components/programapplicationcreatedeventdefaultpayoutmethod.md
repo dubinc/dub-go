@@ -21,3 +21,4 @@ value := components.ProgramApplicationCreatedEventDefaultPayoutMethodConnect
 | `ProgramApplicationCreatedEventDefaultPayoutMethodStablecoin` | stablecoin                                                    |
 | `ProgramApplicationCreatedEventDefaultPayoutMethodPaypal`     | paypal                                                        |
 | `ProgramApplicationCreatedEventDefaultPayoutMethodTremendous` | tremendous                                                    |
+| `ProgramApplicationCreatedEventDefaultPayoutMethodWire`       | wire                                                          |

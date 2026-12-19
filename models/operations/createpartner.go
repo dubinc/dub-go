@@ -533,6 +533,7 @@ const (
 	CreatePartnerDefaultPayoutMethodStablecoin CreatePartnerDefaultPayoutMethod = "stablecoin"
 	CreatePartnerDefaultPayoutMethodPaypal     CreatePartnerDefaultPayoutMethod = "paypal"
 	CreatePartnerDefaultPayoutMethodTremendous CreatePartnerDefaultPayoutMethod = "tremendous"
+	CreatePartnerDefaultPayoutMethodWire       CreatePartnerDefaultPayoutMethod = "wire"
 )
 
 func (e CreatePartnerDefaultPayoutMethod) ToPointer() *CreatePartnerDefaultPayoutMethod {
@@ -546,6 +547,7 @@ func CreatePartnerDefaultPayoutMethodValues() []CreatePartnerDefaultPayoutMethod
 		CreatePartnerDefaultPayoutMethodStablecoin,
 		CreatePartnerDefaultPayoutMethodPaypal,
 		CreatePartnerDefaultPayoutMethodTremendous,
+		CreatePartnerDefaultPayoutMethodWire,
 	}
 }
 func (e *CreatePartnerDefaultPayoutMethod) UnmarshalJSON(data []byte) error {
@@ -561,6 +563,8 @@ func (e *CreatePartnerDefaultPayoutMethod) UnmarshalJSON(data []byte) error {
 	case "paypal":
 		fallthrough
 	case "tremendous":
+		fallthrough
+	case "wire":
 		*e = CreatePartnerDefaultPayoutMethod(v)
 		return nil
 	default:

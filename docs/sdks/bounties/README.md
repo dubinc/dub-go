@@ -4,7 +4,7 @@
 
 ### Available Operations
 
-* [ListSubmissions](#listsubmissions) - List bounty submissions
+* [ListSubmissions](#listsubmissions) - List submissions for a bounty
 * [ApproveSubmission](#approvesubmission) - Approve a bounty submission
 * [RejectSubmission](#rejectsubmission) - Reject a bounty submission
 

@@ -21,3 +21,4 @@ value := operations.CreatePartnerDefaultPayoutMethodConnect
 | `CreatePartnerDefaultPayoutMethodStablecoin` | stablecoin                                   |
 | `CreatePartnerDefaultPayoutMethodPaypal`     | paypal                                       |
 | `CreatePartnerDefaultPayoutMethodTremendous` | tremendous                                   |
+| `CreatePartnerDefaultPayoutMethodWire`       | wire                                         |

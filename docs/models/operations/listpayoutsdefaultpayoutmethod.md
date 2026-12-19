@@ -21,3 +21,4 @@ value := operations.ListPayoutsDefaultPayoutMethodConnect
 | `ListPayoutsDefaultPayoutMethodStablecoin` | stablecoin                                 |
 | `ListPayoutsDefaultPayoutMethodPaypal`     | paypal                                     |
 | `ListPayoutsDefaultPayoutMethodTremendous` | tremendous                                 |
+| `ListPayoutsDefaultPayoutMethodWire`       | wire                                       |

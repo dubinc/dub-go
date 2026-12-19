@@ -4,7 +4,7 @@
 
 ### Available Operations
 
-* [List](#list) - List all events
+* [List](#list) - List events
 
 ## List
 

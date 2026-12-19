@@ -4,8 +4,8 @@
 
 ### Available Operations
 
-* [List](#list) - List all commissions
-* [Create](#create) - Create commission
+* [List](#list) - List commissions
+* [Create](#create) - Create a commission
 * [Update](#update) - Update a commission
 * [UpdateMany](#updatemany) - Bulk update commissions
 

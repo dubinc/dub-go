@@ -2,7 +2,7 @@
 
 package dubgo
 
-// Generated from OpenAPI doc version 0.0.1 and generator version 2.973.3
+// Generated from OpenAPI doc version 0.0.1 and generator version 2.973.8
 
 import (
 	"context"
@@ -144,11 +144,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Dub {
 	sdk := &Dub{
-		SDKVersion: "0.25.0",
+		SDKVersion: "0.25.1",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.25.0 2.973.3 0.0.1 github.com/dubinc/dub-go",
-			SDKVersion:        "0.25.0",
-			GenVersion:        "2.973.3",
+			UserAgent:         "speakeasy-sdk/go 0.25.1 2.973.8 0.0.1 github.com/dubinc/dub-go",
+			SDKVersion:        "0.25.1",
+			GenVersion:        "2.973.8",
 			OpenAPIDocVersion: "0.0.1",
 			ServerList:        ServerList,
 		},
