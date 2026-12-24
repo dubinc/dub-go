@@ -30,8 +30,8 @@ func newAnalytics(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hooks.
 	}
 }
 
-// Retrieve analytics for a link, a domain, or the authenticated workspace.
-// Retrieve analytics for a link, a domain, or the authenticated workspace. The response type depends on the `event` and `type` query parameters.
+// Retrieve analytics
+// Retrieve clicks, leads and sales for the authenticated workspace, as a total, a timeseries or broken down by a dimension such as country or link. Narrow the results with filters such as `linkId`, `domain`, `tagId`, `folderId`, `partnerId` or `customerId`. The response shape depends on the `event` and `groupBy` query parameters.
 func (s *Analytics) Retrieve(ctx context.Context, request operations.RetrieveAnalyticsRequest, opts ...operations.Option) (*operations.RetrieveAnalyticsResponseBody, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

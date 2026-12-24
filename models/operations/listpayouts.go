@@ -269,30 +269,16 @@ func ListPayoutsStatusValues() []ListPayoutsStatus {
 		ListPayoutsStatusCanceled,
 	}
 }
-func (e *ListPayoutsStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListPayoutsStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "pending", "processing", "processed", "sent", "completed", "failed", "canceled":
+			return true
+		}
 	}
-	switch v {
-	case "pending":
-		fallthrough
-	case "processing":
-		fallthrough
-	case "processed":
-		fallthrough
-	case "sent":
-		fallthrough
-	case "completed":
-		fallthrough
-	case "failed":
-		fallthrough
-	case "canceled":
-		*e = ListPayoutsStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ListPayoutsStatus: %v", v)
-	}
+	return false
 }
 
 type ListPayoutsMode string
@@ -313,20 +299,16 @@ func ListPayoutsModeValues() []ListPayoutsMode {
 		ListPayoutsModeExternal,
 	}
 }
-func (e *ListPayoutsMode) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListPayoutsMode) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "internal", "external":
+			return true
+		}
 	}
-	switch v {
-	case "internal":
-		fallthrough
-	case "external":
-		*e = ListPayoutsMode(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ListPayoutsMode: %v", v)
-	}
+	return false
 }
 
 type Method string
@@ -336,6 +318,7 @@ const (
 	MethodStablecoin Method = "stablecoin"
 	MethodPaypal     Method = "paypal"
 	MethodTremendous Method = "tremendous"
+	MethodWire       Method = "wire"
 )
 
 func (e Method) ToPointer() *Method {
@@ -349,26 +332,19 @@ func MethodValues() []Method {
 		MethodStablecoin,
 		MethodPaypal,
 		MethodTremendous,
+		MethodWire,
 	}
 }
-func (e *Method) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Method) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "connect", "stablecoin", "paypal", "tremendous", "wire":
+			return true
+		}
 	}
-	switch v {
-	case "connect":
-		fallthrough
-	case "stablecoin":
-		fallthrough
-	case "paypal":
-		fallthrough
-	case "tremendous":
-		*e = Method(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Method: %v", v)
-	}
+	return false
 }
 
 // ListPayoutsDefaultPayoutMethod - The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
@@ -379,6 +355,7 @@ const (
 	ListPayoutsDefaultPayoutMethodStablecoin ListPayoutsDefaultPayoutMethod = "stablecoin"
 	ListPayoutsDefaultPayoutMethodPaypal     ListPayoutsDefaultPayoutMethod = "paypal"
 	ListPayoutsDefaultPayoutMethodTremendous ListPayoutsDefaultPayoutMethod = "tremendous"
+	ListPayoutsDefaultPayoutMethodWire       ListPayoutsDefaultPayoutMethod = "wire"
 )
 
 func (e ListPayoutsDefaultPayoutMethod) ToPointer() *ListPayoutsDefaultPayoutMethod {
@@ -392,26 +369,19 @@ func ListPayoutsDefaultPayoutMethodValues() []ListPayoutsDefaultPayoutMethod {
 		ListPayoutsDefaultPayoutMethodStablecoin,
 		ListPayoutsDefaultPayoutMethodPaypal,
 		ListPayoutsDefaultPayoutMethodTremendous,
+		ListPayoutsDefaultPayoutMethodWire,
 	}
 }
-func (e *ListPayoutsDefaultPayoutMethod) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListPayoutsDefaultPayoutMethod) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "connect", "stablecoin", "paypal", "tremendous", "wire":
+			return true
+		}
 	}
-	switch v {
-	case "connect":
-		fallthrough
-	case "stablecoin":
-		fallthrough
-	case "paypal":
-		fallthrough
-	case "tremendous":
-		*e = ListPayoutsDefaultPayoutMethod(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ListPayoutsDefaultPayoutMethod: %v", v)
-	}
+	return false
 }
 
 // ListPayoutsNetworkStatus - The partner's network status on Dub.
@@ -441,28 +411,16 @@ func ListPayoutsNetworkStatusValues() []ListPayoutsNetworkStatus {
 		ListPayoutsNetworkStatusBanned,
 	}
 }
-func (e *ListPayoutsNetworkStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListPayoutsNetworkStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "draft", "submitted", "approved", "rejected", "trusted", "banned":
+			return true
+		}
 	}
-	switch v {
-	case "draft":
-		fallthrough
-	case "submitted":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "trusted":
-		fallthrough
-	case "banned":
-		*e = ListPayoutsNetworkStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ListPayoutsNetworkStatus: %v", v)
-	}
+	return false
 }
 
 type ListPayoutsPartner struct {

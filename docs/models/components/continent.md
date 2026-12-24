@@ -10,6 +10,9 @@ import (
 )
 
 value := components.ContinentAf
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.Continent("custom_value")
 ```
 
 

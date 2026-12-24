@@ -104,20 +104,16 @@ func SourceTypeValues() []SourceType {
 		SourceTypePartner,
 	}
 }
-func (e *SourceType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SourceType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "program", "partner":
+			return true
+		}
 	}
-	switch v {
-	case "program":
-		fallthrough
-	case "partner":
-		*e = SourceType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for SourceType: %v", v)
-	}
+	return false
 }
 
 // MessageReceivedEventPartner - The partner in the conversation. `email` is `null` for partners from the network who haven't joined your program.

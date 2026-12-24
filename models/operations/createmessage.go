@@ -2,11 +2,6 @@
 
 package operations
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 type CreateMessageRequestBody struct {
 	// The ID of the partner to message. Takes precedence over `tenantId` if both are provided.
 	PartnerID *string `json:"partnerId,omitempty"`
@@ -92,20 +87,16 @@ func CreateMessageSourceTypeValues() []CreateMessageSourceType {
 		CreateMessageSourceTypePartner,
 	}
 }
-func (e *CreateMessageSourceType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CreateMessageSourceType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "program", "partner":
+			return true
+		}
 	}
-	switch v {
-	case "program":
-		fallthrough
-	case "partner":
-		*e = CreateMessageSourceType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CreateMessageSourceType: %v", v)
-	}
+	return false
 }
 
 // CreateMessagePartner - The partner in the conversation. `email` is `null` for partners from the network who haven't joined your program.

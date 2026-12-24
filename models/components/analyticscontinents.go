@@ -3,8 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/dubinc/dub-go/internal/utils"
 )
 
@@ -37,30 +35,16 @@ func ContinentValues() []Continent {
 		ContinentSa,
 	}
 }
-func (e *Continent) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Continent) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "AF", "AN", "AS", "EU", "NA", "OC", "SA":
+			return true
+		}
 	}
-	switch v {
-	case "AF":
-		fallthrough
-	case "AN":
-		fallthrough
-	case "AS":
-		fallthrough
-	case "EU":
-		fallthrough
-	case "NA":
-		fallthrough
-	case "OC":
-		fallthrough
-	case "SA":
-		*e = Continent(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Continent: %v", v)
-	}
+	return false
 }
 
 type AnalyticsContinents struct {

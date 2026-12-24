@@ -4,9 +4,9 @@
 
 ### Available Operations
 
-* [List](#list) - List all program applications
-* [Approve](#approve) - Approve a partner application
-* [Reject](#reject) - Reject a partner application
+* [List](#list) - List program applications
+* [Approve](#approve) - Approve a program application
+* [Reject](#reject) - Reject a program application
 
 ## List
 

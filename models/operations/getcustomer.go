@@ -2,11 +2,6 @@
 
 package operations
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 type GetCustomerRequest struct {
 	// The unique ID of the customer. You may use either the customer's `id` on Dub (obtained via `/customers` endpoint) or their `externalId` (unique ID within your system, prefixed with `ext_`, e.g. `ext_123`).
 	ID string `pathParam:"style=simple,explode=false,name=id"`
@@ -142,20 +137,16 @@ func GetCustomerTypeValues() []GetCustomerType {
 		GetCustomerTypeFlat,
 	}
 }
-func (e *GetCustomerType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *GetCustomerType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "percentage", "flat":
+			return true
+		}
 	}
-	switch v {
-	case "percentage":
-		fallthrough
-	case "flat":
-		*e = GetCustomerType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for GetCustomerType: %v", v)
-	}
+	return false
 }
 
 type GetCustomerDiscount struct {

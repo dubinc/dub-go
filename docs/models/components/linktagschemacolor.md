@@ -10,6 +10,9 @@ import (
 )
 
 value := components.LinkTagSchemaColorRed
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.LinkTagSchemaColor("custom_value")
 ```
 
 

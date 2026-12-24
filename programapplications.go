@@ -30,7 +30,7 @@ func newProgramApplications(rootSDK *Dub, sdkConfig config.SDKConfiguration, hoo
 	}
 }
 
-// List all program applications
+// List program applications
 // Retrieve a paginated list of applications for your partner program. Filter by `status` to list pending, approved, or rejected applications.
 func (s *ProgramApplications) List(ctx context.Context, request operations.ListProgramApplicationsRequest, opts ...operations.Option) ([]operations.ListProgramApplicationsResponseBody, error) {
 	o := operations.Options{}
@@ -422,7 +422,7 @@ func (s *ProgramApplications) List(ctx context.Context, request operations.ListP
 
 }
 
-// Approve a partner application
+// Approve a program application
 // Approve a pending partner application to your program. The partner will be enrolled in the specified group and notified of the approval.
 func (s *ProgramApplications) Approve(ctx context.Context, request operations.ApproveProgramApplicationRequestBody, opts ...operations.Option) (*operations.ApproveProgramApplicationResponseBody, error) {
 	o := operations.Options{}
@@ -817,7 +817,7 @@ func (s *ProgramApplications) Approve(ctx context.Context, request operations.Ap
 
 }
 
-// Reject a partner application
+// Reject a program application
 // Reject a pending partner application to your program. The partner will be notified via email that their application was not approved.
 func (s *ProgramApplications) Reject(ctx context.Context, request operations.RejectProgramApplicationRequestBody, opts ...operations.Option) (*operations.RejectProgramApplicationResponseBody, error) {
 	o := operations.Options{}

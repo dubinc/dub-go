@@ -185,26 +185,16 @@ func UpdateCommissionTypeValues() []UpdateCommissionType {
 		UpdateCommissionTypeCustom,
 	}
 }
-func (e *UpdateCommissionType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *UpdateCommissionType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "click", "lead", "sale", "referral", "custom":
+			return true
+		}
 	}
-	switch v {
-	case "click":
-		fallthrough
-	case "lead":
-		fallthrough
-	case "sale":
-		fallthrough
-	case "referral":
-		fallthrough
-	case "custom":
-		*e = UpdateCommissionType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateCommissionType: %v", v)
-	}
+	return false
 }
 
 // UpdateCommissionStatus - The current status of the commission.
@@ -238,32 +228,16 @@ func UpdateCommissionStatusValues() []UpdateCommissionStatus {
 		UpdateCommissionStatusHold,
 	}
 }
-func (e *UpdateCommissionStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *UpdateCommissionStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "pending", "processed", "paid", "refunded", "duplicate", "fraud", "canceled", "hold":
+			return true
+		}
 	}
-	switch v {
-	case "pending":
-		fallthrough
-	case "processed":
-		fallthrough
-	case "paid":
-		fallthrough
-	case "refunded":
-		fallthrough
-	case "duplicate":
-		fallthrough
-	case "fraud":
-		fallthrough
-	case "canceled":
-		fallthrough
-	case "hold":
-		*e = UpdateCommissionStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateCommissionStatus: %v", v)
-	}
+	return false
 }
 
 // UpdateCommissionNetworkStatus - The partner's network status on Dub.
@@ -293,28 +267,16 @@ func UpdateCommissionNetworkStatusValues() []UpdateCommissionNetworkStatus {
 		UpdateCommissionNetworkStatusBanned,
 	}
 }
-func (e *UpdateCommissionNetworkStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *UpdateCommissionNetworkStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "draft", "submitted", "approved", "rejected", "trusted", "banned":
+			return true
+		}
 	}
-	switch v {
-	case "draft":
-		fallthrough
-	case "submitted":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "trusted":
-		fallthrough
-	case "banned":
-		*e = UpdateCommissionNetworkStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateCommissionNetworkStatus: %v", v)
-	}
+	return false
 }
 
 type UpdateCommissionPartner struct {

@@ -10,6 +10,9 @@ import (
 )
 
 value := components.ProgramApplicationSubmittedEventStatusPending
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.ProgramApplicationSubmittedEventStatus("custom_value")
 ```
 
 

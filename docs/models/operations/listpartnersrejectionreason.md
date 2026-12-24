@@ -10,6 +10,9 @@ import (
 )
 
 value := operations.ListPartnersRejectionReasonNeedsMoreDetail
+
+// Open enum: custom values can be created with a direct type cast
+custom := operations.ListPartnersRejectionReason("custom_value")
 ```
 
 

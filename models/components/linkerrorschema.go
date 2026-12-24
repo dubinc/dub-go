@@ -3,8 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/dubinc/dub-go/internal/utils"
 )
 
@@ -47,40 +45,16 @@ func CodeValues() []Code {
 		CodeServiceUnavailable,
 	}
 }
-func (e *Code) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Code) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "bad_request", "unauthorized", "forbidden", "exceeded_limit", "not_found", "conflict", "invite_pending", "invite_expired", "unprocessable_entity", "rate_limit_exceeded", "internal_server_error", "service_unavailable":
+			return true
+		}
 	}
-	switch v {
-	case "bad_request":
-		fallthrough
-	case "unauthorized":
-		fallthrough
-	case "forbidden":
-		fallthrough
-	case "exceeded_limit":
-		fallthrough
-	case "not_found":
-		fallthrough
-	case "conflict":
-		fallthrough
-	case "invite_pending":
-		fallthrough
-	case "invite_expired":
-		fallthrough
-	case "unprocessable_entity":
-		fallthrough
-	case "rate_limit_exceeded":
-		fallthrough
-	case "internal_server_error":
-		fallthrough
-	case "service_unavailable":
-		*e = Code(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Code: %v", v)
-	}
+	return false
 }
 
 type LinkErrorSchema struct {

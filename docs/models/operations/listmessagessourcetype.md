@@ -10,6 +10,9 @@ import (
 )
 
 value := operations.ListMessagesSourceTypeProgram
+
+// Open enum: custom values can be created with a direct type cast
+custom := operations.ListMessagesSourceType("custom_value")
 ```
 
 

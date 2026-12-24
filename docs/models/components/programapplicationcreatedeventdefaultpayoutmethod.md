@@ -10,6 +10,9 @@ import (
 )
 
 value := components.ProgramApplicationCreatedEventDefaultPayoutMethodConnect
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.ProgramApplicationCreatedEventDefaultPayoutMethod("custom_value")
 ```
 
 
@@ -21,3 +24,4 @@ value := components.ProgramApplicationCreatedEventDefaultPayoutMethodConnect
 | `ProgramApplicationCreatedEventDefaultPayoutMethodStablecoin` | stablecoin                                                    |
 | `ProgramApplicationCreatedEventDefaultPayoutMethodPaypal`     | paypal                                                        |
 | `ProgramApplicationCreatedEventDefaultPayoutMethodTremendous` | tremendous                                                    |
+| `ProgramApplicationCreatedEventDefaultPayoutMethodWire`       | wire                                                          |

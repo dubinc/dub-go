@@ -190,32 +190,16 @@ func ListProgramApplicationsStatusValues() []ListProgramApplicationsStatus {
 		ListProgramApplicationsStatusArchived,
 	}
 }
-func (e *ListProgramApplicationsStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListProgramApplicationsStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "pending", "approved", "rejected", "invited", "declined", "deactivated", "banned", "archived":
+			return true
+		}
 	}
-	switch v {
-	case "pending":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "invited":
-		fallthrough
-	case "declined":
-		fallthrough
-	case "deactivated":
-		fallthrough
-	case "banned":
-		fallthrough
-	case "archived":
-		*e = ListProgramApplicationsStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ListProgramApplicationsStatus: %v", v)
-	}
+	return false
 }
 
 // ListProgramApplicationsNetworkStatus - The partner's network status on Dub.
@@ -245,28 +229,16 @@ func ListProgramApplicationsNetworkStatusValues() []ListProgramApplicationsNetwo
 		ListProgramApplicationsNetworkStatusBanned,
 	}
 }
-func (e *ListProgramApplicationsNetworkStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListProgramApplicationsNetworkStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "draft", "submitted", "approved", "rejected", "trusted", "banned":
+			return true
+		}
 	}
-	switch v {
-	case "draft":
-		fallthrough
-	case "submitted":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "trusted":
-		fallthrough
-	case "banned":
-		*e = ListProgramApplicationsNetworkStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ListProgramApplicationsNetworkStatus: %v", v)
-	}
+	return false
 }
 
 // ListProgramApplicationsDefaultPayoutMethod - The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
@@ -277,6 +249,7 @@ const (
 	ListProgramApplicationsDefaultPayoutMethodStablecoin ListProgramApplicationsDefaultPayoutMethod = "stablecoin"
 	ListProgramApplicationsDefaultPayoutMethodPaypal     ListProgramApplicationsDefaultPayoutMethod = "paypal"
 	ListProgramApplicationsDefaultPayoutMethodTremendous ListProgramApplicationsDefaultPayoutMethod = "tremendous"
+	ListProgramApplicationsDefaultPayoutMethodWire       ListProgramApplicationsDefaultPayoutMethod = "wire"
 )
 
 func (e ListProgramApplicationsDefaultPayoutMethod) ToPointer() *ListProgramApplicationsDefaultPayoutMethod {
@@ -290,26 +263,19 @@ func ListProgramApplicationsDefaultPayoutMethodValues() []ListProgramApplication
 		ListProgramApplicationsDefaultPayoutMethodStablecoin,
 		ListProgramApplicationsDefaultPayoutMethodPaypal,
 		ListProgramApplicationsDefaultPayoutMethodTremendous,
+		ListProgramApplicationsDefaultPayoutMethodWire,
 	}
 }
-func (e *ListProgramApplicationsDefaultPayoutMethod) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListProgramApplicationsDefaultPayoutMethod) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "connect", "stablecoin", "paypal", "tremendous", "wire":
+			return true
+		}
 	}
-	switch v {
-	case "connect":
-		fallthrough
-	case "stablecoin":
-		fallthrough
-	case "paypal":
-		fallthrough
-	case "tremendous":
-		*e = ListProgramApplicationsDefaultPayoutMethod(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ListProgramApplicationsDefaultPayoutMethod: %v", v)
-	}
+	return false
 }
 
 type ListProgramApplicationsType string
@@ -338,28 +304,16 @@ func ListProgramApplicationsTypeValues() []ListProgramApplicationsType {
 		ListProgramApplicationsTypeTiktok,
 	}
 }
-func (e *ListProgramApplicationsType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListProgramApplicationsType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "website", "youtube", "twitter", "linkedin", "instagram", "tiktok":
+			return true
+		}
 	}
-	switch v {
-	case "website":
-		fallthrough
-	case "youtube":
-		fallthrough
-	case "twitter":
-		fallthrough
-	case "linkedin":
-		fallthrough
-	case "instagram":
-		fallthrough
-	case "tiktok":
-		*e = ListProgramApplicationsType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ListProgramApplicationsType: %v", v)
-	}
+	return false
 }
 
 type Platforms struct {

@@ -4,7 +4,7 @@
 
 ### Available Operations
 
-* [List](#list) - List all tags
+* [List](#list) - List tags
 * [Create](#create) - Create a tag
 * [Delete](#delete) - Delete a tag
 * [Update](#update) - Update a tag

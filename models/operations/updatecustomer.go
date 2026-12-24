@@ -2,11 +2,6 @@
 
 package operations
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 type UpdateCustomerRequestBody struct {
 	// The customer's email address.
 	Email *string `json:"email,omitempty"`
@@ -216,20 +211,16 @@ func UpdateCustomerTypeValues() []UpdateCustomerType {
 		UpdateCustomerTypeFlat,
 	}
 }
-func (e *UpdateCustomerType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *UpdateCustomerType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "percentage", "flat":
+			return true
+		}
 	}
-	switch v {
-	case "percentage":
-		fallthrough
-	case "flat":
-		*e = UpdateCustomerType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for UpdateCustomerType: %v", v)
-	}
+	return false
 }
 
 type UpdateCustomerDiscount struct {

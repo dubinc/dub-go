@@ -3,8 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/dubinc/dub-go/internal/utils"
 )
 
@@ -33,26 +31,16 @@ func TriggerValues() []Trigger {
 		TriggerDirect,
 	}
 }
-func (e *Trigger) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Trigger) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "qr", "link", "pageview", "deeplink", "direct":
+			return true
+		}
 	}
-	switch v {
-	case "qr":
-		fallthrough
-	case "link":
-		fallthrough
-	case "pageview":
-		fallthrough
-	case "deeplink":
-		fallthrough
-	case "direct":
-		*e = Trigger(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Trigger: %v", v)
-	}
+	return false
 }
 
 type AnalyticsTriggers struct {

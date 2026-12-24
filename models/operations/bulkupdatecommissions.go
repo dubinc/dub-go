@@ -109,32 +109,16 @@ func BulkUpdateCommissionsCommissionsStatusValues() []BulkUpdateCommissionsCommi
 		BulkUpdateCommissionsCommissionsStatusHold,
 	}
 }
-func (e *BulkUpdateCommissionsCommissionsStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *BulkUpdateCommissionsCommissionsStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "pending", "processed", "paid", "refunded", "duplicate", "fraud", "canceled", "hold":
+			return true
+		}
 	}
-	switch v {
-	case "pending":
-		fallthrough
-	case "processed":
-		fallthrough
-	case "paid":
-		fallthrough
-	case "refunded":
-		fallthrough
-	case "duplicate":
-		fallthrough
-	case "fraud":
-		fallthrough
-	case "canceled":
-		fallthrough
-	case "hold":
-		*e = BulkUpdateCommissionsCommissionsStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for BulkUpdateCommissionsCommissionsStatus: %v", v)
-	}
+	return false
 }
 
 type BulkUpdateCommissionsResponseBody struct {

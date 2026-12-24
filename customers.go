@@ -33,7 +33,7 @@ func newCustomers(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hooks.
 	}
 }
 
-// List all customers
+// List customers
 // Retrieve a paginated list of customers for the authenticated workspace.
 func (s *Customers) List(ctx context.Context, request operations.GetCustomersRequest, opts ...operations.Option) (*operations.GetCustomersResponse, error) {
 	o := operations.Options{}

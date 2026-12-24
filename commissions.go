@@ -33,7 +33,7 @@ func newCommissions(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hook
 	}
 }
 
-// List all commissions
+// List commissions
 // Retrieve a paginated list of commissions for your partner program.
 func (s *Commissions) List(ctx context.Context, request operations.ListCommissionsRequest, opts ...operations.Option) (*operations.ListCommissionsResponse, error) {
 	o := operations.Options{}
@@ -472,7 +472,7 @@ func (s *Commissions) List(ctx context.Context, request operations.ListCommissio
 
 }
 
-// Create commission
+// Create a commission
 // Create one or more commissions (custom, lead or sale) for a partner. Custom commissions accept a negative `amount` to create a clawback. Commission creation is processed asynchronously – use the GET /commissions endpoint or webhooks to be notified when the commission is created.
 func (s *Commissions) Create(ctx context.Context, request *operations.CreateCommissionRequestBody, opts ...operations.Option) (*operations.CreateCommissionResponseBody, error) {
 	o := operations.Options{}

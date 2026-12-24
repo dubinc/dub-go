@@ -30,7 +30,7 @@ func newEvents(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 	}
 }
 
-// List all events
+// List events
 // Retrieve a paginated list of events for the authenticated workspace.
 func (s *Events) List(ctx context.Context, request operations.ListEventsRequest, opts ...operations.Option) ([]operations.ListEventsResponseBody, error) {
 	o := operations.Options{}

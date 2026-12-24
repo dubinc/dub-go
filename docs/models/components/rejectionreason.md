@@ -10,6 +10,9 @@ import (
 )
 
 value := components.RejectionReasonNeedsMoreDetail
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.RejectionReason("custom_value")
 ```
 
 

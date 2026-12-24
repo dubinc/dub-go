@@ -340,20 +340,16 @@ func GetCustomersTypeValues() []GetCustomersType {
 		GetCustomersTypeFlat,
 	}
 }
-func (e *GetCustomersType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *GetCustomersType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "percentage", "flat":
+			return true
+		}
 	}
-	switch v {
-	case "percentage":
-		fallthrough
-	case "flat":
-		*e = GetCustomersType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for GetCustomersType: %v", v)
-	}
+	return false
 }
 
 type Discount struct {

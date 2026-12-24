@@ -4,12 +4,12 @@
 
 ### Available Operations
 
-* [List](#list) - List all partners
+* [List](#list) - List partners
 * [Create](#create) - Create or update a partner
-* [RetrieveLinks](#retrievelinks) - Retrieve a partner's links.
+* [RetrieveLinks](#retrievelinks) - List links for a partner
 * [CreateLink](#createlink) - Create a link for a partner
 * [UpsertLink](#upsertlink) - Upsert a link for a partner
-* [ListNetwork](#listnetwork) - List all partners in the network
+* [ListNetwork](#listnetwork) - List partners in the network
 * [Analytics](#analytics) - Retrieve analytics for a partner
 * [Ban](#ban) - Ban a partner
 * [Unban](#unban) - Unban a partner
@@ -312,7 +312,7 @@ func main() {
 
 ## UpsertLink
 
-Upsert a link for a partner that is enrolled in your program. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created.
+Upsert a link for a partner that is enrolled in your program. If the partner already has a link with the same URL, return it (or update it if there are any changes). Otherwise, a new link will be created.
 
 ### Example Usage
 

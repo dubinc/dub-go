@@ -63,26 +63,16 @@ func CommissionCreatedEventTypeValues() []CommissionCreatedEventType {
 		CommissionCreatedEventTypeCustom,
 	}
 }
-func (e *CommissionCreatedEventType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CommissionCreatedEventType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "click", "lead", "sale", "referral", "custom":
+			return true
+		}
 	}
-	switch v {
-	case "click":
-		fallthrough
-	case "lead":
-		fallthrough
-	case "sale":
-		fallthrough
-	case "referral":
-		fallthrough
-	case "custom":
-		*e = CommissionCreatedEventType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CommissionCreatedEventType: %v", v)
-	}
+	return false
 }
 
 // CommissionCreatedEventStatus - The current status of the commission.
@@ -116,32 +106,16 @@ func CommissionCreatedEventStatusValues() []CommissionCreatedEventStatus {
 		CommissionCreatedEventStatusHold,
 	}
 }
-func (e *CommissionCreatedEventStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CommissionCreatedEventStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "pending", "processed", "paid", "refunded", "duplicate", "fraud", "canceled", "hold":
+			return true
+		}
 	}
-	switch v {
-	case "pending":
-		fallthrough
-	case "processed":
-		fallthrough
-	case "paid":
-		fallthrough
-	case "refunded":
-		fallthrough
-	case "duplicate":
-		fallthrough
-	case "fraud":
-		fallthrough
-	case "canceled":
-		fallthrough
-	case "hold":
-		*e = CommissionCreatedEventStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CommissionCreatedEventStatus: %v", v)
-	}
+	return false
 }
 
 type CommissionCreatedEventPartner struct {

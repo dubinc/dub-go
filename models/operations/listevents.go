@@ -722,34 +722,16 @@ func ResponseBodyPaymentProcessorValues() []ResponseBodyPaymentProcessor {
 		ResponseBodyPaymentProcessorCustom,
 	}
 }
-func (e *ResponseBodyPaymentProcessor) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ResponseBodyPaymentProcessor) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "stripe", "shopify", "polar", "paddle", "apple", "revenuecat", "lemonsqueezy", "dub", "custom":
+			return true
+		}
 	}
-	switch v {
-	case "stripe":
-		fallthrough
-	case "shopify":
-		fallthrough
-	case "polar":
-		fallthrough
-	case "paddle":
-		fallthrough
-	case "apple":
-		fallthrough
-	case "revenuecat":
-		fallthrough
-	case "lemonsqueezy":
-		fallthrough
-	case "dub":
-		fallthrough
-	case "custom":
-		*e = ResponseBodyPaymentProcessor(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ResponseBodyPaymentProcessor: %v", v)
-	}
+	return false
 }
 
 type ResponseBodySale struct {

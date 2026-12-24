@@ -3,8 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/dubinc/dub-go/internal/utils"
 )
 
@@ -26,20 +24,16 @@ func TypeValues() []Type {
 		TypeMega,
 	}
 }
-func (e *Type) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Type) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "default", "mega":
+			return true
+		}
 	}
-	switch v {
-	case "default":
-		fallthrough
-	case "mega":
-		*e = Type(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Type: %v", v)
-	}
+	return false
 }
 
 // AccessLevel - The workspace-level access level settings for the folder. Default is `write` which allows full access to the folder for all team members. The other options are `read` (view-only access) and `null` (no access) and are only available on Business plans and above.
@@ -61,20 +55,16 @@ func AccessLevelValues() []AccessLevel {
 		AccessLevelRead,
 	}
 }
-func (e *AccessLevel) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AccessLevel) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "write", "read":
+			return true
+		}
 	}
-	switch v {
-	case "write":
-		fallthrough
-	case "read":
-		*e = AccessLevel(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for AccessLevel: %v", v)
-	}
+	return false
 }
 
 type FolderSchema struct {

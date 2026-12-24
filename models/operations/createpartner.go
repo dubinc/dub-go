@@ -3,7 +3,6 @@
 package operations
 
 import (
-	"encoding/json"
 	"errors"
 	"fmt"
 	"github.com/dubinc/dub-go/internal/utils"
@@ -501,28 +500,16 @@ func CreatePartnerNetworkStatusValues() []CreatePartnerNetworkStatus {
 		CreatePartnerNetworkStatusBanned,
 	}
 }
-func (e *CreatePartnerNetworkStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CreatePartnerNetworkStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "draft", "submitted", "approved", "rejected", "trusted", "banned":
+			return true
+		}
 	}
-	switch v {
-	case "draft":
-		fallthrough
-	case "submitted":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "trusted":
-		fallthrough
-	case "banned":
-		*e = CreatePartnerNetworkStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CreatePartnerNetworkStatus: %v", v)
-	}
+	return false
 }
 
 // CreatePartnerDefaultPayoutMethod - The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
@@ -533,6 +520,7 @@ const (
 	CreatePartnerDefaultPayoutMethodStablecoin CreatePartnerDefaultPayoutMethod = "stablecoin"
 	CreatePartnerDefaultPayoutMethodPaypal     CreatePartnerDefaultPayoutMethod = "paypal"
 	CreatePartnerDefaultPayoutMethodTremendous CreatePartnerDefaultPayoutMethod = "tremendous"
+	CreatePartnerDefaultPayoutMethodWire       CreatePartnerDefaultPayoutMethod = "wire"
 )
 
 func (e CreatePartnerDefaultPayoutMethod) ToPointer() *CreatePartnerDefaultPayoutMethod {
@@ -546,26 +534,19 @@ func CreatePartnerDefaultPayoutMethodValues() []CreatePartnerDefaultPayoutMethod
 		CreatePartnerDefaultPayoutMethodStablecoin,
 		CreatePartnerDefaultPayoutMethodPaypal,
 		CreatePartnerDefaultPayoutMethodTremendous,
+		CreatePartnerDefaultPayoutMethodWire,
 	}
 }
-func (e *CreatePartnerDefaultPayoutMethod) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CreatePartnerDefaultPayoutMethod) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "connect", "stablecoin", "paypal", "tremendous", "wire":
+			return true
+		}
 	}
-	switch v {
-	case "connect":
-		fallthrough
-	case "stablecoin":
-		fallthrough
-	case "paypal":
-		fallthrough
-	case "tremendous":
-		*e = CreatePartnerDefaultPayoutMethod(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CreatePartnerDefaultPayoutMethod: %v", v)
-	}
+	return false
 }
 
 // CreatePartnerStatus - The status of the partner's enrollment in the program.
@@ -599,32 +580,16 @@ func CreatePartnerStatusValues() []CreatePartnerStatus {
 		CreatePartnerStatusArchived,
 	}
 }
-func (e *CreatePartnerStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CreatePartnerStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "pending", "approved", "rejected", "invited", "declined", "deactivated", "banned", "archived":
+			return true
+		}
 	}
-	switch v {
-	case "pending":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "invited":
-		fallthrough
-	case "declined":
-		fallthrough
-	case "deactivated":
-		fallthrough
-	case "banned":
-		fallthrough
-	case "archived":
-		*e = CreatePartnerStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CreatePartnerStatus: %v", v)
-	}
+	return false
 }
 
 type CreatePartnerLinks struct {
@@ -758,28 +723,16 @@ func CreatePartnerBannedReasonValues() []CreatePartnerBannedReason {
 		CreatePartnerBannedReasonBrandAbuse,
 	}
 }
-func (e *CreatePartnerBannedReason) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CreatePartnerBannedReason) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "tos_violation", "inappropriate_content", "fake_traffic", "fraud", "spam", "brand_abuse":
+			return true
+		}
 	}
-	switch v {
-	case "tos_violation":
-		fallthrough
-	case "inappropriate_content":
-		fallthrough
-	case "fake_traffic":
-		fallthrough
-	case "fraud":
-		fallthrough
-	case "spam":
-		fallthrough
-	case "brand_abuse":
-		*e = CreatePartnerBannedReason(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CreatePartnerBannedReason: %v", v)
-	}
+	return false
 }
 
 // CreatePartnerRejectionReason - Preset reason when the application was rejected.
@@ -805,24 +758,16 @@ func CreatePartnerRejectionReasonValues() []CreatePartnerRejectionReason {
 		CreatePartnerRejectionReasonOther,
 	}
 }
-func (e *CreatePartnerRejectionReason) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *CreatePartnerRejectionReason) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "needsMoreDetail", "doesNotMeetRequirements", "notTheRightFit", "other":
+			return true
+		}
 	}
-	switch v {
-	case "needsMoreDetail":
-		fallthrough
-	case "doesNotMeetRequirements":
-		fallthrough
-	case "notTheRightFit":
-		fallthrough
-	case "other":
-		*e = CreatePartnerRejectionReason(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for CreatePartnerRejectionReason: %v", v)
-	}
+	return false
 }
 
 // CreatePartnerApplication - Linked program application, including review outcome when applicable.
