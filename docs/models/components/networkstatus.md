@@ -10,6 +10,9 @@ import (
 )
 
 value := components.NetworkStatusDraft
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.NetworkStatus("custom_value")
 ```
 
 

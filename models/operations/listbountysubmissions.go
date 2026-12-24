@@ -270,26 +270,16 @@ func ListBountySubmissionsStatusValues() []ListBountySubmissionsStatus {
 		ListBountySubmissionsStatusPartiallyApproved,
 	}
 }
-func (e *ListBountySubmissionsStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListBountySubmissionsStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "draft", "submitted", "approved", "rejected", "partiallyApproved":
+			return true
+		}
 	}
-	switch v {
-	case "draft":
-		fallthrough
-	case "submitted":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "partiallyApproved":
-		*e = ListBountySubmissionsStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ListBountySubmissionsStatus: %v", v)
-	}
+	return false
 }
 
 type ListBountySubmissionsResponseBody struct {

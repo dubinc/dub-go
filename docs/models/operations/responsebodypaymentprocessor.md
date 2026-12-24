@@ -10,6 +10,9 @@ import (
 )
 
 value := operations.ResponseBodyPaymentProcessorStripe
+
+// Open enum: custom values can be created with a direct type cast
+custom := operations.ResponseBodyPaymentProcessor("custom_value")
 ```
 
 

@@ -3,8 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/dubinc/dub-go/internal/utils"
 )
 
@@ -27,20 +25,16 @@ func ProfileTypeValues() []ProfileType {
 		ProfileTypeCompany,
 	}
 }
-func (e *ProfileType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ProfileType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "individual", "company":
+			return true
+		}
 	}
-	switch v {
-	case "individual":
-		fallthrough
-	case "company":
-		*e = ProfileType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ProfileType: %v", v)
-	}
+	return false
 }
 
 // NetworkStatus - The partner's network status on Dub.
@@ -70,28 +64,16 @@ func NetworkStatusValues() []NetworkStatus {
 		NetworkStatusBanned,
 	}
 }
-func (e *NetworkStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NetworkStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "draft", "submitted", "approved", "rejected", "trusted", "banned":
+			return true
+		}
 	}
-	switch v {
-	case "draft":
-		fallthrough
-	case "submitted":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "trusted":
-		fallthrough
-	case "banned":
-		*e = NetworkStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for NetworkStatus: %v", v)
-	}
+	return false
 }
 
 // MonthlyTraffic - The partner's monthly traffic.
@@ -119,26 +101,16 @@ func MonthlyTrafficValues() []MonthlyTraffic {
 		MonthlyTrafficOneHundredThousandPlus,
 	}
 }
-func (e *MonthlyTraffic) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *MonthlyTraffic) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "ZeroToOneThousand", "OneThousandToTenThousand", "TenThousandToFiftyThousand", "FiftyThousandToOneHundredThousand", "OneHundredThousandPlus":
+			return true
+		}
 	}
-	switch v {
-	case "ZeroToOneThousand":
-		fallthrough
-	case "OneThousandToTenThousand":
-		fallthrough
-	case "TenThousandToFiftyThousand":
-		fallthrough
-	case "FiftyThousandToOneHundredThousand":
-		fallthrough
-	case "OneHundredThousandPlus":
-		*e = MonthlyTraffic(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for MonthlyTraffic: %v", v)
-	}
+	return false
 }
 
 type PreferredEarningStructures string
@@ -165,26 +137,16 @@ func PreferredEarningStructuresValues() []PreferredEarningStructures {
 		PreferredEarningStructuresOneTimePayment,
 	}
 }
-func (e *PreferredEarningStructures) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PreferredEarningStructures) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "Revenue_Share", "Per_Lead", "Per_Sale", "Per_Click", "One_Time_Payment":
+			return true
+		}
 	}
-	switch v {
-	case "Revenue_Share":
-		fallthrough
-	case "Per_Lead":
-		fallthrough
-	case "Per_Sale":
-		fallthrough
-	case "Per_Click":
-		fallthrough
-	case "One_Time_Payment":
-		*e = PreferredEarningStructures(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for PreferredEarningStructures: %v", v)
-	}
+	return false
 }
 
 type SalesChannels string
@@ -215,30 +177,16 @@ func SalesChannelsValues() []SalesChannels {
 		SalesChannelsCompanyReferrals,
 	}
 }
-func (e *SalesChannels) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SalesChannels) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "Blogs", "Coupons", "Direct_Reselling", "Newsletters", "Social_Media", "Events", "Company_Referrals":
+			return true
+		}
 	}
-	switch v {
-	case "Blogs":
-		fallthrough
-	case "Coupons":
-		fallthrough
-	case "Direct_Reselling":
-		fallthrough
-	case "Newsletters":
-		fallthrough
-	case "Social_Media":
-		fallthrough
-	case "Events":
-		fallthrough
-	case "Company_Referrals":
-		*e = SalesChannels(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for SalesChannels: %v", v)
-	}
+	return false
 }
 
 // IdentityVerificationStatus - The partner's identity verification status. Null means not yet initiated.
@@ -272,32 +220,16 @@ func IdentityVerificationStatusValues() []IdentityVerificationStatus {
 		IdentityVerificationStatusReview,
 	}
 }
-func (e *IdentityVerificationStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *IdentityVerificationStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "started", "submitted", "approved", "declined", "resubmissionRequested", "expired", "abandoned", "review":
+			return true
+		}
 	}
-	switch v {
-	case "started":
-		fallthrough
-	case "submitted":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "declined":
-		fallthrough
-	case "resubmissionRequested":
-		fallthrough
-	case "expired":
-		fallthrough
-	case "abandoned":
-		fallthrough
-	case "review":
-		*e = IdentityVerificationStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for IdentityVerificationStatus: %v", v)
-	}
+	return false
 }
 
 type Categories string
@@ -338,40 +270,16 @@ func CategoriesValues() []Categories {
 		CategoriesSupport,
 	}
 }
-func (e *Categories) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Categories) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "AI", "Development", "Design", "Productivity", "Finance", "Marketing", "Ecommerce", "Security", "Education", "Health", "Consumer", "Support":
+			return true
+		}
 	}
-	switch v {
-	case "AI":
-		fallthrough
-	case "Development":
-		fallthrough
-	case "Design":
-		fallthrough
-	case "Productivity":
-		fallthrough
-	case "Finance":
-		fallthrough
-	case "Marketing":
-		fallthrough
-	case "Ecommerce":
-		fallthrough
-	case "Security":
-		fallthrough
-	case "Education":
-		fallthrough
-	case "Health":
-		fallthrough
-	case "Consumer":
-		fallthrough
-	case "Support":
-		*e = Categories(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Categories: %v", v)
-	}
+	return false
 }
 
 type NetworkPartnerType string
@@ -400,28 +308,16 @@ func NetworkPartnerTypeValues() []NetworkPartnerType {
 		NetworkPartnerTypeTiktok,
 	}
 }
-func (e *NetworkPartnerType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NetworkPartnerType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "website", "youtube", "twitter", "linkedin", "instagram", "tiktok":
+			return true
+		}
 	}
-	switch v {
-	case "website":
-		fallthrough
-	case "youtube":
-		fallthrough
-	case "twitter":
-		fallthrough
-	case "linkedin":
-		fallthrough
-	case "instagram":
-		fallthrough
-	case "tiktok":
-		*e = NetworkPartnerType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for NetworkPartnerType: %v", v)
-	}
+	return false
 }
 
 type Platforms struct {

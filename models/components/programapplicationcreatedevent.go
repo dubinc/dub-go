@@ -69,32 +69,16 @@ func ProgramApplicationCreatedEventStatusValues() []ProgramApplicationCreatedEve
 		ProgramApplicationCreatedEventStatusArchived,
 	}
 }
-func (e *ProgramApplicationCreatedEventStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ProgramApplicationCreatedEventStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "pending", "approved", "rejected", "invited", "declined", "deactivated", "banned", "archived":
+			return true
+		}
 	}
-	switch v {
-	case "pending":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "invited":
-		fallthrough
-	case "declined":
-		fallthrough
-	case "deactivated":
-		fallthrough
-	case "banned":
-		fallthrough
-	case "archived":
-		*e = ProgramApplicationCreatedEventStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ProgramApplicationCreatedEventStatus: %v", v)
-	}
+	return false
 }
 
 // ProgramApplicationCreatedEventNetworkStatus - The partner's network status on Dub.
@@ -124,28 +108,16 @@ func ProgramApplicationCreatedEventNetworkStatusValues() []ProgramApplicationCre
 		ProgramApplicationCreatedEventNetworkStatusBanned,
 	}
 }
-func (e *ProgramApplicationCreatedEventNetworkStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ProgramApplicationCreatedEventNetworkStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "draft", "submitted", "approved", "rejected", "trusted", "banned":
+			return true
+		}
 	}
-	switch v {
-	case "draft":
-		fallthrough
-	case "submitted":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "trusted":
-		fallthrough
-	case "banned":
-		*e = ProgramApplicationCreatedEventNetworkStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ProgramApplicationCreatedEventNetworkStatus: %v", v)
-	}
+	return false
 }
 
 // ProgramApplicationCreatedEventDefaultPayoutMethod - The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
@@ -156,6 +128,7 @@ const (
 	ProgramApplicationCreatedEventDefaultPayoutMethodStablecoin ProgramApplicationCreatedEventDefaultPayoutMethod = "stablecoin"
 	ProgramApplicationCreatedEventDefaultPayoutMethodPaypal     ProgramApplicationCreatedEventDefaultPayoutMethod = "paypal"
 	ProgramApplicationCreatedEventDefaultPayoutMethodTremendous ProgramApplicationCreatedEventDefaultPayoutMethod = "tremendous"
+	ProgramApplicationCreatedEventDefaultPayoutMethodWire       ProgramApplicationCreatedEventDefaultPayoutMethod = "wire"
 )
 
 func (e ProgramApplicationCreatedEventDefaultPayoutMethod) ToPointer() *ProgramApplicationCreatedEventDefaultPayoutMethod {
@@ -169,26 +142,19 @@ func ProgramApplicationCreatedEventDefaultPayoutMethodValues() []ProgramApplicat
 		ProgramApplicationCreatedEventDefaultPayoutMethodStablecoin,
 		ProgramApplicationCreatedEventDefaultPayoutMethodPaypal,
 		ProgramApplicationCreatedEventDefaultPayoutMethodTremendous,
+		ProgramApplicationCreatedEventDefaultPayoutMethodWire,
 	}
 }
-func (e *ProgramApplicationCreatedEventDefaultPayoutMethod) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ProgramApplicationCreatedEventDefaultPayoutMethod) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "connect", "stablecoin", "paypal", "tremendous", "wire":
+			return true
+		}
 	}
-	switch v {
-	case "connect":
-		fallthrough
-	case "stablecoin":
-		fallthrough
-	case "paypal":
-		fallthrough
-	case "tremendous":
-		*e = ProgramApplicationCreatedEventDefaultPayoutMethod(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ProgramApplicationCreatedEventDefaultPayoutMethod: %v", v)
-	}
+	return false
 }
 
 type ProgramApplicationCreatedEventType string
@@ -217,28 +183,16 @@ func ProgramApplicationCreatedEventTypeValues() []ProgramApplicationCreatedEvent
 		ProgramApplicationCreatedEventTypeTiktok,
 	}
 }
-func (e *ProgramApplicationCreatedEventType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ProgramApplicationCreatedEventType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "website", "youtube", "twitter", "linkedin", "instagram", "tiktok":
+			return true
+		}
 	}
-	switch v {
-	case "website":
-		fallthrough
-	case "youtube":
-		fallthrough
-	case "twitter":
-		fallthrough
-	case "linkedin":
-		fallthrough
-	case "instagram":
-		fallthrough
-	case "tiktok":
-		*e = ProgramApplicationCreatedEventType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ProgramApplicationCreatedEventType: %v", v)
-	}
+	return false
 }
 
 type ProgramApplicationCreatedEventPlatforms struct {

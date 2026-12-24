@@ -10,6 +10,9 @@ import (
 )
 
 value := operations.ListCommissionsNetworkStatusDraft
+
+// Open enum: custom values can be created with a direct type cast
+custom := operations.ListCommissionsNetworkStatus("custom_value")
 ```
 
 

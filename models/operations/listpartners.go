@@ -312,28 +312,16 @@ func NetworkStatusValues() []NetworkStatus {
 		NetworkStatusBanned,
 	}
 }
-func (e *NetworkStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NetworkStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "draft", "submitted", "approved", "rejected", "trusted", "banned":
+			return true
+		}
 	}
-	switch v {
-	case "draft":
-		fallthrough
-	case "submitted":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "trusted":
-		fallthrough
-	case "banned":
-		*e = NetworkStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for NetworkStatus: %v", v)
-	}
+	return false
 }
 
 // DefaultPayoutMethod - The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
@@ -344,6 +332,7 @@ const (
 	DefaultPayoutMethodStablecoin DefaultPayoutMethod = "stablecoin"
 	DefaultPayoutMethodPaypal     DefaultPayoutMethod = "paypal"
 	DefaultPayoutMethodTremendous DefaultPayoutMethod = "tremendous"
+	DefaultPayoutMethodWire       DefaultPayoutMethod = "wire"
 )
 
 func (e DefaultPayoutMethod) ToPointer() *DefaultPayoutMethod {
@@ -357,26 +346,19 @@ func DefaultPayoutMethodValues() []DefaultPayoutMethod {
 		DefaultPayoutMethodStablecoin,
 		DefaultPayoutMethodPaypal,
 		DefaultPayoutMethodTremendous,
+		DefaultPayoutMethodWire,
 	}
 }
-func (e *DefaultPayoutMethod) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DefaultPayoutMethod) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "connect", "stablecoin", "paypal", "tremendous", "wire":
+			return true
+		}
 	}
-	switch v {
-	case "connect":
-		fallthrough
-	case "stablecoin":
-		fallthrough
-	case "paypal":
-		fallthrough
-	case "tremendous":
-		*e = DefaultPayoutMethod(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for DefaultPayoutMethod: %v", v)
-	}
+	return false
 }
 
 // ListPartnersStatus - The status of the partner's enrollment in the program.
@@ -410,32 +392,16 @@ func ListPartnersStatusValues() []ListPartnersStatus {
 		ListPartnersStatusArchived,
 	}
 }
-func (e *ListPartnersStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListPartnersStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "pending", "approved", "rejected", "invited", "declined", "deactivated", "banned", "archived":
+			return true
+		}
 	}
-	switch v {
-	case "pending":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "invited":
-		fallthrough
-	case "declined":
-		fallthrough
-	case "deactivated":
-		fallthrough
-	case "banned":
-		fallthrough
-	case "archived":
-		*e = ListPartnersStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ListPartnersStatus: %v", v)
-	}
+	return false
 }
 
 type Links struct {
@@ -569,28 +535,16 @@ func BannedReasonValues() []BannedReason {
 		BannedReasonBrandAbuse,
 	}
 }
-func (e *BannedReason) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *BannedReason) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "tos_violation", "inappropriate_content", "fake_traffic", "fraud", "spam", "brand_abuse":
+			return true
+		}
 	}
-	switch v {
-	case "tos_violation":
-		fallthrough
-	case "inappropriate_content":
-		fallthrough
-	case "fake_traffic":
-		fallthrough
-	case "fraud":
-		fallthrough
-	case "spam":
-		fallthrough
-	case "brand_abuse":
-		*e = BannedReason(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for BannedReason: %v", v)
-	}
+	return false
 }
 
 // ListPartnersRejectionReason - Preset reason when the application was rejected.
@@ -616,24 +570,16 @@ func ListPartnersRejectionReasonValues() []ListPartnersRejectionReason {
 		ListPartnersRejectionReasonOther,
 	}
 }
-func (e *ListPartnersRejectionReason) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListPartnersRejectionReason) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "needsMoreDetail", "doesNotMeetRequirements", "notTheRightFit", "other":
+			return true
+		}
 	}
-	switch v {
-	case "needsMoreDetail":
-		fallthrough
-	case "doesNotMeetRequirements":
-		fallthrough
-	case "notTheRightFit":
-		fallthrough
-	case "other":
-		*e = ListPartnersRejectionReason(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ListPartnersRejectionReason: %v", v)
-	}
+	return false
 }
 
 // Application - Linked program application, including review outcome when applicable.

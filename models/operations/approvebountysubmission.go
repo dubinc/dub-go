@@ -2,11 +2,6 @@
 
 package operations
 
-import (
-	"encoding/json"
-	"fmt"
-)
-
 type ApproveBountySubmissionRequestBody struct {
 	// The reward amount for the performance-based bounty. Applicable if the bounty reward amount is not set.
 	RewardAmount *float64 `json:"rewardAmount,omitempty"`
@@ -103,26 +98,16 @@ func ApproveBountySubmissionStatusValues() []ApproveBountySubmissionStatus {
 		ApproveBountySubmissionStatusPartiallyApproved,
 	}
 }
-func (e *ApproveBountySubmissionStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ApproveBountySubmissionStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "draft", "submitted", "approved", "rejected", "partiallyApproved":
+			return true
+		}
 	}
-	switch v {
-	case "draft":
-		fallthrough
-	case "submitted":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "partiallyApproved":
-		*e = ApproveBountySubmissionStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ApproveBountySubmissionStatus: %v", v)
-	}
+	return false
 }
 
 // ApproveBountySubmissionResponseBody - The approved bounty submission.

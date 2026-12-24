@@ -10,6 +10,9 @@ import (
 )
 
 value := components.SourceTypeProgram
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.SourceType("custom_value")
 ```
 
 

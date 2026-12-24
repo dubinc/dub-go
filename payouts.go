@@ -30,7 +30,7 @@ func newPayouts(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 	}
 }
 
-// List all payouts
+// List payouts
 // Retrieve a paginated list of payouts for your partner program.
 func (s *Payouts) List(ctx context.Context, request operations.ListPayoutsRequest, opts ...operations.Option) ([]operations.ListPayoutsResponseBody, error) {
 	o := operations.Options{}

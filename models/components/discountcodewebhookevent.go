@@ -157,20 +157,16 @@ func DiscountCodeWebhookEventTypeValues() []DiscountCodeWebhookEventType {
 		DiscountCodeWebhookEventTypeFlat,
 	}
 }
-func (e *DiscountCodeWebhookEventType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DiscountCodeWebhookEventType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "percentage", "flat":
+			return true
+		}
 	}
-	switch v {
-	case "percentage":
-		fallthrough
-	case "flat":
-		*e = DiscountCodeWebhookEventType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for DiscountCodeWebhookEventType: %v", v)
-	}
+	return false
 }
 
 type Provider string
@@ -193,22 +189,16 @@ func ProviderValues() []Provider {
 		ProviderCustom,
 	}
 }
-func (e *Provider) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Provider) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "stripe", "shopify", "custom":
+			return true
+		}
 	}
-	switch v {
-	case "stripe":
-		fallthrough
-	case "shopify":
-		fallthrough
-	case "custom":
-		*e = Provider(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Provider: %v", v)
-	}
+	return false
 }
 
 type Discount struct {

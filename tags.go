@@ -31,7 +31,7 @@ func newTags(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks
 	}
 }
 
-// List all tags
+// List tags
 // Retrieve a paginated list of tags for the authenticated workspace.
 func (s *Tags) List(ctx context.Context, request operations.GetTagsRequest, opts ...operations.Option) ([]components.LinkTagSchemaOutput, error) {
 	o := operations.Options{}

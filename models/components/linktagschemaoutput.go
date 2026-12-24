@@ -3,8 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/dubinc/dub-go/internal/utils"
 )
 
@@ -39,32 +37,16 @@ func ColorValues() []Color {
 		ColorPink,
 	}
 }
-func (e *Color) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Color) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "red", "yellow", "green", "blue", "purple", "brown", "gray", "pink":
+			return true
+		}
 	}
-	switch v {
-	case "red":
-		fallthrough
-	case "yellow":
-		fallthrough
-	case "green":
-		fallthrough
-	case "blue":
-		fallthrough
-	case "purple":
-		fallthrough
-	case "brown":
-		fallthrough
-	case "gray":
-		fallthrough
-	case "pink":
-		*e = Color(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Color: %v", v)
-	}
+	return false
 }
 
 type LinkTagSchemaOutput struct {

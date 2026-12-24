@@ -30,7 +30,7 @@ func newMessages(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hooks.H
 	}
 }
 
-// List all messages
+// List messages
 // Retrieve a paginated list of direct messages between your partner program and its partners, newest first.
 func (s *Messages) List(ctx context.Context, request operations.ListMessagesRequest, opts ...operations.Option) ([]operations.ListMessagesResponseBody, error) {
 	o := operations.Options{}

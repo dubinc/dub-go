@@ -31,7 +31,7 @@ func newFolders(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 	}
 }
 
-// List all folders
+// List folders
 // Retrieve a paginated list of folders for the authenticated workspace.
 func (s *Folders) List(ctx context.Context, request operations.ListFoldersRequest, opts ...operations.Option) ([]components.FolderSchema, error) {
 	o := operations.Options{}

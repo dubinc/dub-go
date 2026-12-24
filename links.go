@@ -32,7 +32,7 @@ func newLinks(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hooks.Hook
 	}
 }
 
-// List all links
+// List links
 // Retrieve a paginated list of links for the authenticated workspace.
 func (s *Links) List(ctx context.Context, request operations.GetLinksRequest, opts ...operations.Option) (*operations.GetLinksResponse, error) {
 	o := operations.Options{}
@@ -867,7 +867,7 @@ func (s *Links) Create(ctx context.Context, request *operations.CreateLinkReques
 
 }
 
-// Count - Retrieve links count
+// Count links
 // Retrieve the number of links for the authenticated workspace.
 func (s *Links) Count(ctx context.Context, request operations.GetLinksCountRequest, opts ...operations.Option) (*float64, error) {
 	o := operations.Options{}
@@ -3626,7 +3626,7 @@ func (s *Links) UpdateMany(ctx context.Context, request *operations.BulkUpdateLi
 }
 
 // Upsert a link
-// Upsert a link for the authenticated workspace by its URL. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created.
+// Upsert a link for the authenticated workspace by its URL. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created. If you pass a `partnerId` (or a `programId` with a `tenantId`), a link of that partner is matched first, then a link that has no partner. Links of other partners are not matched. If you pass a `tenantId` without a `programId`, a partner's link is matched only if the link has that `tenantId`, or if the link has no `tenantId` and its partner has it.
 func (s *Links) Upsert(ctx context.Context, request *operations.UpsertLinkRequestBody, opts ...operations.Option) (*components.LinkSchema, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

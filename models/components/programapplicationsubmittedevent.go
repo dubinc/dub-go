@@ -69,32 +69,16 @@ func ProgramApplicationSubmittedEventStatusValues() []ProgramApplicationSubmitte
 		ProgramApplicationSubmittedEventStatusArchived,
 	}
 }
-func (e *ProgramApplicationSubmittedEventStatus) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ProgramApplicationSubmittedEventStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "pending", "approved", "rejected", "invited", "declined", "deactivated", "banned", "archived":
+			return true
+		}
 	}
-	switch v {
-	case "pending":
-		fallthrough
-	case "approved":
-		fallthrough
-	case "rejected":
-		fallthrough
-	case "invited":
-		fallthrough
-	case "declined":
-		fallthrough
-	case "deactivated":
-		fallthrough
-	case "banned":
-		fallthrough
-	case "archived":
-		*e = ProgramApplicationSubmittedEventStatus(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ProgramApplicationSubmittedEventStatus: %v", v)
-	}
+	return false
 }
 
 type ProgramApplicationSubmittedEventPartner struct {

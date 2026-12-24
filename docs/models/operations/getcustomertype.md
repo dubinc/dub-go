@@ -8,6 +8,9 @@ import (
 )
 
 value := operations.GetCustomerTypePercentage
+
+// Open enum: custom values can be created with a direct type cast
+custom := operations.GetCustomerType("custom_value")
 ```
 
 

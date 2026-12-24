@@ -10,6 +10,9 @@ import (
 )
 
 value := operations.BannedReasonTosViolation
+
+// Open enum: custom values can be created with a direct type cast
+custom := operations.BannedReason("custom_value")
 ```
 
 

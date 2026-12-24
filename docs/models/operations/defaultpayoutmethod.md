@@ -10,6 +10,9 @@ import (
 )
 
 value := operations.DefaultPayoutMethodConnect
+
+// Open enum: custom values can be created with a direct type cast
+custom := operations.DefaultPayoutMethod("custom_value")
 ```
 
 
@@ -21,3 +24,4 @@ value := operations.DefaultPayoutMethodConnect
 | `DefaultPayoutMethodStablecoin` | stablecoin                      |
 | `DefaultPayoutMethodPaypal`     | paypal                          |
 | `DefaultPayoutMethodTremendous` | tremendous                      |
+| `DefaultPayoutMethodWire`       | wire                            |

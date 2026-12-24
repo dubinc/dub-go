@@ -10,6 +10,9 @@ import (
 )
 
 value := components.MonthlyTrafficZeroToOneThousand
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.MonthlyTraffic("custom_value")
 ```
 
 

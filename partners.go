@@ -31,7 +31,7 @@ func newPartners(rootSDK *Dub, sdkConfig config.SDKConfiguration, hooks *hooks.H
 	}
 }
 
-// List all partners
+// List partners
 // List all partners for a partner program.
 func (s *Partners) List(ctx context.Context, request operations.ListPartnersRequest, opts ...operations.Option) ([]operations.ListPartnersResponseBody, error) {
 	o := operations.Options{}
@@ -818,7 +818,7 @@ func (s *Partners) Create(ctx context.Context, request *operations.CreatePartner
 
 }
 
-// RetrieveLinks - Retrieve a partner's links.
+// RetrieveLinks - List links for a partner
 // Retrieve a partner's links by their partner ID or tenant ID.
 func (s *Partners) RetrieveLinks(ctx context.Context, request operations.RetrievePartnerLinksRequest, opts ...operations.Option) ([]operations.RetrievePartnerLinksResponseBody, error) {
 	o := operations.Options{}
@@ -1606,7 +1606,7 @@ func (s *Partners) CreateLink(ctx context.Context, request *operations.CreatePar
 }
 
 // UpsertLink - Upsert a link for a partner
-// Upsert a link for a partner that is enrolled in your program. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created.
+// Upsert a link for a partner that is enrolled in your program. If the partner already has a link with the same URL, return it (or update it if there are any changes). Otherwise, a new link will be created.
 func (s *Partners) UpsertLink(ctx context.Context, request *operations.UpsertPartnerLinkRequestBody, opts ...operations.Option) (*components.LinkSchema, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2000,7 +2000,7 @@ func (s *Partners) UpsertLink(ctx context.Context, request *operations.UpsertPar
 
 }
 
-// ListNetwork - List all partners in the network
+// ListNetwork - List partners in the network
 // List the partners in the Dub partner network for your program. The partner network must be enabled for the program.
 func (s *Partners) ListNetwork(ctx context.Context, request operations.ListNetworkPartnersRequest, opts ...operations.Option) ([]components.NetworkPartner, error) {
 	o := operations.Options{}
