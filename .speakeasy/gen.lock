@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 1773e9c7-1931-4663-8ac8-4deaf8db76f5
 management:
-  docChecksum: 6cec82e91fb3ee70581f7ba5c6d414f2
+  docChecksum: addc58e53872b58854bdaee3f054ec5e
   docVersion: 0.0.1
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.26.0
-  configChecksum: 9fc3b5a96fab45cd91c7a3bdbf3bca37
+  releaseVersion: 0.26.1
+  configChecksum: 1b773ef6c939bc772a938395b3abb861
   repoURL: https://github.com/dubinc/dub-go.git
   installationURL: https://github.com/dubinc/dub-go
 persistentEdits:
-  generation_id: 1b095dac-3e77-41e9-97aa-4f4249022b46
-  pristine_commit_hash: 9edf0bd058f5ad20a7e1af95b701cfeac21dc8b4
-  pristine_tree_hash: 39dab8eb9457b5199d6144a5f8bc463d7fbf90a7
+  generation_id: 1092c5be-baa6-42b4-a384-29f363a969da
+  pristine_commit_hash: 3e3364dd5913e30529e34a8d92680122c566dbea
+  pristine_tree_hash: 28c2343ef48f05db886a9c4cdcfea9cc1bd247c2
 features:
   go:
     additionalDependencies: 0.1.0
@@ -1658,8 +1658,8 @@ trackedFiles:
     pristine_git_object: c421f8b7ee2e7fdf2b2761283e48f5b863731a93
   docs/models/operations/tracksaleresponsebody.md:
     id: 1b0119eddf5d
-    last_write_checksum: sha1:3e79c13b7718bc1692a4db2ffc7be51597ee4c7b
-    pristine_git_object: 1a9aa951c3118a9373cc62cb29f74b4921fd1ff1
+    last_write_checksum: sha1:2dc9dd5a46b8112982fe47b6ffac44b768c4d79a
+    pristine_git_object: 6d6499131018cdfafd66ef76dcc5a42b89c3ffbb
   docs/models/operations/tracksalesale.md:
     id: df093b55a04a
     last_write_checksum: sha1:affc021b2912b9d44cc4d5efd2020d22dc30f3c7
@@ -2026,8 +2026,8 @@ trackedFiles:
     pristine_git_object: 0a04eaeca7f52bfa6b319f569911c7934d705475
   dub.go:
     id: 9bba8aa9ce0f
-    last_write_checksum: sha1:65bc306a5d8a5ec6943325d6aa552f95eacf825c
-    pristine_git_object: d33477b80588a6a5c905d1c27591d6b5a2f51030
+    last_write_checksum: sha1:3e6b31ff3651de97f869266093d51c0bbb2ddb4b
+    pristine_git_object: db9c948d7732952a692c287cbae9e598ec1308be
   embedtokens.go:
     id: 0fc16a550ef5
     last_write_checksum: sha1:32004874458163c836ce0b63dd6c964ba6396f5e
@@ -2474,8 +2474,8 @@ trackedFiles:
     pristine_git_object: 72923a90842b46eaa620f6a39082284048f74b23
   models/operations/tracksale.go:
     id: "046729376584"
-    last_write_checksum: sha1:b06217999545519175d464465da042e4cf5cfe91
-    pristine_git_object: 838e192095596d03d9d574e04dba5ff930d78f7f
+    last_write_checksum: sha1:1fc2bfa5787e854fc83d1ac361d5c7420296a457
+    pristine_git_object: a6e54e55fd5cd689d5b91301f414c74c833deee6
   models/operations/unbanpartner.go:
     id: 661c5c7ad195
     last_write_checksum: sha1:f9b067c96c2324437cc4a000b8298cd1ae4ca770
@@ -4560,13 +4560,6 @@ examples:
           application/json: {"error": {"code": "internal_server_error", "message": "The requested resource was not found.", "doc_url": "https://dub.co/docs/api-reference/errors#internal-server-error"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Dub.Partners.List()`:  `response.[].DefaultPayoutMethod.Enum(wire)` **Added** (Breaking ⚠️)
-  * `Dub.Partners.Create()`:  `response.DefaultPayoutMethod.Enum(wire)` **Added** (Breaking ⚠️)
-  * `Dub.ProgramApplications.List()`:  `response.[].Partner.DefaultPayoutMethod.Enum(wire)` **Added** (Breaking ⚠️)
-  * `Dub.Payouts.List()`:  `response.[]` **Changed** (Breaking ⚠️)
-  * `Dub.QrCodes.Get()`: **Removed** (Breaking ⚠️)
 generatedFiles:
   - .gitattributes
   - /models/components/analyticsbrowsers.go

@@ -143,10 +143,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Dub {
 	sdk := &Dub{
-		SDKVersion: "0.26.0",
+		SDKVersion: "0.26.1",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.26.0 2.973.9 0.0.1 github.com/dubinc/dub-go",
-			SDKVersion:        "0.26.0",
+			UserAgent:         "speakeasy-sdk/go 0.26.1 2.973.9 0.0.1 github.com/dubinc/dub-go",
+			SDKVersion:        "0.26.1",
 			GenVersion:        "2.973.9",
 			OpenAPIDocVersion: "0.0.1",
 			ServerList:        ServerList,
