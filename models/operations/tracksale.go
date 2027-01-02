@@ -279,7 +279,7 @@ func (t *TrackSaleSale) GetMetadata() map[string]any {
 	return t.Metadata
 }
 
-// TrackSaleResponseBody - A sale was tracked.
+// TrackSaleResponseBody - A sale was tracked. `customer` and `sale` can be `null` when an invoice ID or idempotency key is repeated.
 type TrackSaleResponseBody struct {
 	EventName string             `json:"eventName"`
 	Customer  *TrackSaleCustomer `json:"customer"`
